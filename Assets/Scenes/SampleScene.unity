@@ -4307,7 +4307,7 @@ Transform:
   m_GameObject: {fileID: 419425904}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 64.1}
+  m_LocalPosition: {x: -90.6, y: 0, z: -0.9}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -8033,7 +8033,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   gridManager: {fileID: 813172429}
-  target: {fileID: 1999018727}
+  players:
+  - {fileID: 1999018727}
+  - {fileID: 419425908}
   agentParent: {fileID: 322375360}
   activeAgentCount: 100
   moveSpeed: 5.5
