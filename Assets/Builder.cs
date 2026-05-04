@@ -9,9 +9,22 @@ public class Builder : MonoBehaviour
     public LayerMask placeHolderLayer;
 
     private Vector3Int buildSize = new Vector3Int(1, 3, 1);
+    
+    public bool isInBuildMode = false;
+    
+    public void OnSwitchMode()
+    {
+        if(placeHolder == null) return;
+
+        Destroy(placeHolder.gameObject);
+        placeHolder = null;
+    }
+
 
     void Update()
     {
+
+        if (!isInBuildMode) return;
         if (Camera.main == null) return;
 
         BuildSelection();

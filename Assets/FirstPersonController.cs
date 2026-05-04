@@ -15,7 +15,6 @@ public class FirstPersonController : MonoBehaviour
     [Header("Ground Check")]
     [SerializeField] private float capsuleRadius = 0.3f;
     [SerializeField] private float groundCheckDist = 0.1f;
-
     [SerializeField] private Transform playerObject;
 
     private Rigidbody rb;
@@ -23,6 +22,8 @@ public class FirstPersonController : MonoBehaviour
     private float pitch = 0f;
     private float yaw = 0f;
     private bool isGrounded;
+    
+    Builder builder;
 
     void Awake()
     {
@@ -38,6 +39,8 @@ public class FirstPersonController : MonoBehaviour
         Cursor.visible = false;
 
         yaw = transform.eulerAngles.y;
+        
+        builder = GetComponent<Builder>();
     }
 
     void Update()
@@ -57,6 +60,13 @@ public class FirstPersonController : MonoBehaviour
 
         playerCamera.transform.position = transform.position + cameraOffset;
         playerCamera.transform.rotation = Quaternion.Euler(pitch, yaw, 0f);
+        
+        if(Input.GetKeyDown(KeyCode.B))
+        {
+            builder.OnSwitchMode();
+            builder.isInBuildMode = !builder.isInBuildMode;
+            
+        }
     }
 
     void FixedUpdate()
