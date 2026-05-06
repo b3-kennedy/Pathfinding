@@ -8037,6 +8037,7 @@ MonoBehaviour:
   pathfinding: {fileID: 813172431}
   targetRenderer: {fileID: 1603617439}
   visualize: 1
+  showFloor: 0
 --- !u!114 &813172429
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8097,7 +8098,7 @@ LineRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 813172427}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -19457,6 +19458,8 @@ MonoBehaviour:
   placeHolderLayer:
     serializedVersion: 2
     m_Bits: 8
+  isInBuildMode: 0
+  wallHeight: 5
 --- !u!1001 &2005795659
 PrefabInstance:
   m_ObjectHideFlags: 0

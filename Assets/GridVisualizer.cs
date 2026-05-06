@@ -8,6 +8,9 @@ public class GridVisualizer : MonoBehaviour
     [SerializeField] private Renderer targetRenderer;
     [SerializeField] private bool visualize = false;
 
+    public enum ShowFloor { FLOOR_0, FLOOR_1 };
+    public ShowFloor showFloor = ShowFloor.FLOOR_0;
+
     private Texture2D texture;
 
     void Start()
@@ -70,12 +73,12 @@ public class GridVisualizer : MonoBehaviour
 
     void RebuildAll()
     {
-        for (int i = 0; i < gridManager.grid.Length; i++)
+        for (int i = 0; i < gridManager.grids[(int)showFloor].Length; i++)
         {
             int x = i % GridManager.width;
             int y = i / GridManager.width;
-            float p = gridManager.grid[i].pressure;
-            Color c = gridManager.grid[i].walkable == 0
+            float p = gridManager.grids[(int)showFloor][i].pressure;
+            Color c = gridManager.grids[(int)showFloor][i].walkable == 0
                 ? Color.black
                 : new Color(p, 0f, 1f - p, 1f);
             texture.SetPixel(x, y, c);

@@ -204,7 +204,7 @@ public class PathfindingSystem : MonoBehaviour
 
             var job = new FlowFieldJob
             {
-                grid = gridManager.grid,
+                grid = gridManager.grids[0],
                 width = GridManager.width,
                 height = GridManager.height,
                 targetIndex = targetIndex,
@@ -296,7 +296,7 @@ public class PathfindingSystem : MonoBehaviour
                 }
 
                 int ni = gridManager.GetIndex(nx, ny);
-                if (gridManager.grid[ni].walkable == 0)
+                if (gridManager.grids[0][ni].walkable == 0)
                     wallForce += new float2(-Cardinals[w].x, -Cardinals[w].y);
             }
 
@@ -315,7 +315,7 @@ public class PathfindingSystem : MonoBehaviour
             else
             {
                 int nextIndex = gridManager.GetIndex(nextG.x, nextG.y);
-                if (gridManager.grid[nextIndex].walkable == 0) canMove = false;
+                if (gridManager.grids[0][nextIndex].walkable == 0) canMove = false;
             }
 
             if (!canMove) move = flowDir;
@@ -339,7 +339,7 @@ public class PathfindingSystem : MonoBehaviour
         {
             int index = gridManager.GetIndex(x0, y0);
             if (index < 0 || index >= integrationFields[0].Length) return false;
-            if (gridManager.grid[index].walkable == 0) return false;
+            if (gridManager.grids[0][index].walkable == 0) return false;
             if (x0 == x1 && y0 == y1) break;
 
             int e2 = err * 2;
@@ -436,7 +436,7 @@ public class PathfindingSystem : MonoBehaviour
             );
 
             if (integrationFields[0][i] == int.MaxValue) Gizmos.color = Color.red;
-            else if (flowFields[0][i].Equals(float2.zero) && gridManager.grid[i].walkable == 1) Gizmos.color = Color.magenta;
+            else if (flowFields[0][i].Equals(float2.zero) && gridManager.grids[0][i].walkable == 1) Gizmos.color = Color.magenta;
             else Gizmos.color = Color.green;
 
             Gizmos.DrawCube(pos, Vector3.one * GridManager.cellSize * 0.4f);

@@ -25,10 +25,12 @@ public class GridManager : MonoBehaviour
     // cube lookup now should be per OBJECT, not per cell
     public Dictionary<int, CustomCube> cubeLookup = new();
 
-    public NativeArray<GridCell> grid;
+    public NativeArray<GridCell>[] grids;
 
     void Awake()
     {
+        grids = new NativeArray<GridCell>[2];
+    
         if (Instance != null && Instance != this)
         {
             Destroy(gameObject);
@@ -36,30 +38,58 @@ public class GridManager : MonoBehaviour
         }
 
         Instance = this;
-
-        grid = new NativeArray<GridCell>(width * height, Allocator.Persistent);
-
-        for (int i = 0; i < grid.Length; i++)
+        for (int i = 0; i < grids.Length; i++)
         {
-            GridCell cell;
-            cell.pressure = 0f;
-            cell.cost = Random.value;
-            cell.walkable = 1;
-            cell.hasWall = 0;
+            grids[i] = new NativeArray<GridCell>(width * height, Allocator.Persistent);
+        }
 
-            // NEW
-            cell.ownerId = -1;
+        for (int g = 0; g < grids.Length; g++)
+        {
+            var grid = grids[g];
+            if(g == 0)
+            {
+                for (int i = 0; i < grid.Length; i++)
+                {
+                    GridCell cell;
+                    cell.pressure = 0f;
+                    cell.cost = Random.value;
+                    cell.walkable = 1;
+                    cell.hasWall = 0;
 
-            grid[i] = cell;
+                    // NEW
+                    cell.ownerId = -1;
+
+                    grid[i] = cell;
+                }
+            }
+            else
+            {
+                for (int i = 0; i < grid.Length; i++)
+                {
+                    GridCell cell;
+                    cell.pressure = 0f;
+                    cell.cost = Random.value;
+                    cell.walkable = 0;
+                    cell.hasWall = 0;
+
+                    // NEW
+                    cell.ownerId = -1;
+
+                    grid[i] = cell;
+                }
+            }
+
         }
     }
-
+    
     void OnDestroy()
     {
-        if (grid.IsCreated)
-            grid.Dispose();
+        for(int i = 0; i < grids.Length; i++)
+        {
+            if (grids[i].IsCreated)
+                grids[i].Dispose();
+        }
     }
-
     // =========================================================
     // INDEXING
     // =========================================================
@@ -94,32 +124,32 @@ public class GridManager : MonoBehaviour
     // =========================================================
     // CELL ACCESS
     // =========================================================
-    public GridCell GetCell(int index)
+    public GridCell GetCell(int floor, int index)
     {
-        return grid[index];
+        return grids[floor][index];
     }
 
-    public void SetCell(int index, GridCell cell)
+    public void SetCell(int floor, int index, GridCell cell)
     {
-        grid[index] = cell;
+        grids[floor][index] = cell;
     }
 
     // =========================================================
     // OCCUPANCY HELPERS (NEW IMPORTANT PART)
     // =========================================================
-    public bool IsOccupied(int index)
+    public bool IsOccupied(int floor, int index)
     {
-        return grid[index].hasWall == 1;
+        return grids[floor][index].hasWall == 1;
     }
 
-    public bool IsOwned(int index)
+    public bool IsOwned(int floor, int index)
     {
-        return grid[index].ownerId != -1;
+        return grids[floor][index].ownerId != -1;
     }
 
-    public int GetOwner(int index)
+    public int GetOwner(int floor, int index)
     {
-        return grid[index].ownerId;
+        return grids[floor][index].ownerId;
     }
 
     // =========================================================
@@ -151,14 +181,14 @@ public class GridManager : MonoBehaviour
     // =========================================================
     // PATHFINDING HELPERS
     // =========================================================
-    public bool IsWalkable(int index)
+    public bool IsWalkable(int floor, int index)
     {
-        return grid[index].walkable == 1;
+        return grids[floor][index].walkable == 1;
     }
 
-    public float GetCost(int index)
+    public float GetCost(int floor, int index)
     {
-        return grid[index].cost;
+        return grids[floor][index].cost;
     }
 
     public int Heuristic(int a, int b)
